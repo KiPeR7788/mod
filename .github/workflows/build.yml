@@ -16,7 +16,8 @@ jobs:
         run: |
           unzip -q undertaker-fixed.zip -d work
           cd work/undertaker
-          gradle build --no-daemon --stacktrace
+          printf '\nrepositories { maven { url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/" } }\n' >> build.gradle
+          gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: undertaker-mod
